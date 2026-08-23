@@ -1,0 +1,26 @@
+# The one Application applied by hand (scripts/bootstrap.sh). Everything
+# else - digital-wallet, monitoring-stack, monitoring-app-config - is
+# managed by ArgoCD itself from here on, via the "app of apps" pattern:
+# this Application's source is the argocd/applications/ folder in this
+# same repo, so adding a new file there is enough to onboard a new app -
+# no second `kubectl apply` or `argocd app create` needed.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/luizHramoss/devops-portfolio-05-gitops.git
+    targetRevision: main
+    path: argocd/applications
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

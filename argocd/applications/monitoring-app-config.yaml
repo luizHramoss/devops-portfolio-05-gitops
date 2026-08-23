@@ -1,0 +1,25 @@
+# sync-wave 1: applies after monitoring-stack (wave 0), which installs
+# the ServiceMonitor/PrometheusRule CRDs these manifests need to already
+# exist.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: monitoring-app-config
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/luizHramoss/devops-portfolio-04-observability-monitoring.git
+    targetRevision: main
+    path: manifests
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

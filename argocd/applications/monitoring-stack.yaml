@@ -1,0 +1,32 @@
+# sync-wave 0 (before monitoring-app-config): this installs the
+# Prometheus Operator and its CRDs (ServiceMonitor, PrometheusRule) -
+# monitoring-app-config's custom resources need those CRDs to exist first.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: monitoring-stack
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "0"
+spec:
+  project: default
+  sources:
+    - repoURL: https://prometheus-community.github.io/helm-charts
+      chart: kube-prometheus-stack
+      targetRevision: "88.5.3"
+      helm:
+        valueFiles:
+          - $values/helm/values.yaml
+          - $values/helm/values-gitops.yaml
+    - repoURL: https://github.com/luizHramoss/devops-portfolio-04-observability-monitoring.git
+      targetRevision: main
+      ref: values
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: monitoring
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true
