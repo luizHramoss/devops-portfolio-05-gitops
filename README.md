@@ -89,11 +89,12 @@ See `docs/adr/`:
 - [0001 - ArgoCD over Flux](docs/adr/0001-argocd-over-flux.md)
 - [0002 - Secrets provisioned out-of-band](docs/adr/0002-secrets-provisioned-out-of-band.md)
 - [0003 - App-of-apps and sync waves](docs/adr/0003-app-of-apps-and-sync-waves.md)
+- [0004 - Server-side apply for ArgoCD's own install manifest](docs/adr/0004-server-side-apply-for-argocd-install.md)
 
 ## Status
 
-- [x] ArgoCD installed via the official manifest, validated on the real
-      `digital-wallet` kind cluster
+- [x] ArgoCD installed via the official manifest (with `--server-side`,
+      see ADR 0004), validated on the real `digital-wallet` kind cluster
 - [x] App-of-apps: one root `Application` manages three child apps from
       `argocd/applications/`
 - [x] `digital-wallet` app: adopts Project 3's already-running Deployments
@@ -113,6 +114,9 @@ See `docs/adr/`:
 
 ## Lessons learned
 
+- **`kubectl apply`'s client-side annotation has a real, sharp size limit.**
+  ArgoCD's own install manifest hit it - see ADR 0004. `--server-side` is
+  the fix, and arguably should be the default for any CRD-heavy install.
 - **Adopting an existing app under GitOps and installing one fresh are
   different exercises.** `digital-wallet` already had running Deployments
   from Project 3's manual script; `monitoring` had to be `helm uninstall`ed
