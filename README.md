@@ -129,3 +129,11 @@ See `docs/adr/`:
   Operator defines - applying them before the Operator's CRDs exist fails
   outright, hence the sync-wave split in ADR 0003, not just for
   demonstration's sake.
+
+## Next project
+
+[Project 6: Capstone](https://github.com/luizHramoss/devops-portfolio-06-capstone)
+closes the loop between this project and Project 2's CI pipeline - the
+`digital-wallet` Application above now points at Project 3's `capstone`
+overlay, running the real images CI publishes to GHCR instead of a
+locally-built path.
