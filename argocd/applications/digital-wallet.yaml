@@ -10,7 +10,7 @@ spec:
   source:
     repoURL: https://github.com/luizHramoss/devops-portfolio-03-docker-kubernetes.git
     targetRevision: main
-    path: k8s/overlays/gitops
+    path: k8s/overlays/capstone
   destination:
     server: https://kubernetes.default.svc
     namespace: digital-wallet

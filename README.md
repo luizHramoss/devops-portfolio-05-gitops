@@ -30,7 +30,7 @@ graph TD
         RootApp --> MAC
     end
 
-    DW -->|syncs| DWRepo["devops-portfolio-03<br/>k8s/overlays/gitops"]
+    DW -->|syncs| DWRepo["devops-portfolio-03<br/>k8s/overlays/capstone"]
     MS -->|syncs Helm chart + values from| P4Repo["devops-portfolio-04<br/>helm/values*.yaml"]
     MAC -->|syncs| P4Manifests["devops-portfolio-04<br/>manifests/"]
 
@@ -45,7 +45,7 @@ graph TD
 argocd/
   root-app.yaml              # the one Application applied by hand - app-of-apps root
   applications/
-    digital-wallet.yaml       # syncs devops-portfolio-03's gitops overlay
+    digital-wallet.yaml       # syncs devops-portfolio-03's capstone overlay (real GHCR images)
     monitoring-stack.yaml     # syncs the kube-prometheus-stack Helm chart + devops-portfolio-04's values
     monitoring-app-config.yaml # syncs devops-portfolio-04's ServiceMonitor/PrometheusRule/dashboard
 scripts/
@@ -90,6 +90,7 @@ See `docs/adr/`:
 - [0002 - Secrets provisioned out-of-band](docs/adr/0002-secrets-provisioned-out-of-band.md)
 - [0003 - App-of-apps and sync waves](docs/adr/0003-app-of-apps-and-sync-waves.md)
 - [0004 - Server-side apply for ArgoCD's own install manifest](docs/adr/0004-server-side-apply-for-argocd-install.md)
+- [0005 - digital-wallet points at the capstone overlay](docs/adr/0005-digital-wallet-points-at-capstone-overlay.md)
 
 ## Status
 
